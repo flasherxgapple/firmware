@@ -14,7 +14,7 @@ SPIClass touchSPI;
 void _setup_gpio() {
     pinMode(XPT2046_CS, OUTPUT);
     digitalWrite(XPT2046_CS, HIGH);
-    bruceConfig.rotation = 0;      // portrait mode for Phantom
+    bruceConfig.rotation = 1;      // portrait mode for Phantom
     bruceConfig.colorInverted = 0; // color invert for Phantom
     tft.setRotation(bruceConfig.rotation);
     uint16_t calData[5] = {275, 3500, 280, 3590, 3}; // 0011 = 3
@@ -87,8 +87,8 @@ void InputHandler(void) {
             touchPoint.pressed = false;
             _IH_touched = false;
 
-            // Serial.printf("\nRAWRaw: Touch Pressed on x=%d, y=%d", t2.x, t2.y);
-            // Serial.printf("\nRAW:    Touch Pressed on x=%d, y=%d", t.x, t.y);
+             Serial.printf("\nRAWRaw: Touch Pressed on x=%d, y=%d", t2.x, t2.y);
+            Serial.printf("\nRAW:    Touch Pressed on x=%d, y=%d", t.x, t.y);
             if (bruceConfig.rotation == 0) {
                 t.y = (tftHeight + 20) - t.y;
                 t.x = tftWidth - t.x;
@@ -103,7 +103,7 @@ void InputHandler(void) {
                 t.x = map(t.y, 0, 240, 0, 320);
                 t.y = map(tftWidth - tmp, 0, 320, 0, 240);
             }
-            // Serial.printf("\nROT: Touch Pressed on x=%d, y=%d, rot: %d\n", t.x, t.y, bruceConfig.rotation);
+             Serial.printf("\nROT: Touch Pressed on x=%d, y=%d, rot: %d\n", t.x, t.y, bruceConfig.rotation);
             tm = millis();
             if (!wakeUpScreen()) AnyKeyPress = true;
             else return;
