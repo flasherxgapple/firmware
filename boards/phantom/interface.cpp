@@ -14,7 +14,7 @@ SPIClass touchSPI;
 void _setup_gpio() {
     pinMode(XPT2046_CS, OUTPUT);
     digitalWrite(XPT2046_CS, HIGH);
-    bruceConfigPins.rotation = 0;  // portrait mode for Phantom
+    bruceConfigPins.rotation = 1;  // portrait mode for Phantom
     bruceConfig.colorInverted = 0; // color invert for Phantom
     tft.setRotation(bruceConfigPins.rotation);
     uint16_t calData[5] = {275, 3500, 280, 3590, 3}; // 0011 = 3
